@@ -221,3 +221,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+.next/
+dist/
+
+# Local runtime data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated execution traces
+traces/*.json
+
+# Environment variables
+.env
+.env.*
+!.env.example

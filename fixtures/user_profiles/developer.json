@@ -1,0 +1,17 @@
+{
+  "user_id": "developer-001",
+  "name": "Demo Developer",
+  "occupation": "Frontend Developer",
+  "employment_status": "employed",
+  "experience_years": 3.6,
+  "is_student": false,
+  "skills": ["React", "TypeScript", "Next.js", "React Native"],
+  "goals": ["AI Engineering", "Product Engineering", "Career Growth", "Hackathon Awards"],
+  "preferences": {
+    "participation_modes": ["online", "hybrid"],
+    "opportunity_types": ["hackathon", "competition", "job"],
+    "max_weekly_hours": 15,
+    "allow_company_approval_required": false
+  },
+  "timezone": "Asia/Seoul"
+}

@@ -1,9 +1,13 @@
+import os
 import json
 
 import httpx
 
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = os.getenv(
+    "OPPORTUNITY_PILOT_BASE_URL",
+    "http://127.0.0.1:8000",
+)
 OPPORTUNITY_ID = "hackathon-001"
 
 

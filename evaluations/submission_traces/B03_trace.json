@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B03",
+  "case_name": "Additional deliverable",
+  "event_id": "4cc8ca08-4fa2-4b4e-80ed-bce3c4dd4bed",
+  "agent_run_id": "52e3fcf7-16c5-47b6-b5d1-7b8ce62994e5",
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_UPDATED",
+    "version": 5,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": true,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "ACT",
+    "actual": "ACT",
+    "llm_called": true,
+    "eligible": true,
+    "relevance_score": 90,
+    "reason": "사용자는 현재 고용 상태이며, 해커톤 참여가 허용되고 회사 승인 불필요 조건에 부합합니다. 사용자의 목표 중 'Hackathon Awards'와 'AI Engineering'이 본 해커톤 주제와 잘 맞으며, 온라인 참여 선호도와도 일치합니다. 현재 등록 완료 상태이며, 일부 과제가 완료되고 다수 과제가 진행 중입니다. 최근 기회 업데이트로 'Architecture diagram' 제출물이 추가되었으나, 이는 준비 중인 과제와 연관되어 있어 중요합니다. 사용자의 남은 가용 시간은 9시간이며, 필수 과제는 모두 스케줄에 배정되어 완료 가능하지만, 선택 과제인 'Frontend dashboard'는 시간 부족으로 미배정 상태입니다. 따라서 필수 과제 우선 완료를 권장합니다.",
+    "change_summary": "기존 제출물 목록에 'Architecture diagram'이 새로 추가됨.",
+    "requires_approval": false,
+    "next_steps_count": 4,
+    "schedule_summary": {
+      "total_available_hours": 9.0,
+      "total_estimated_hours": 11.0,
+      "required_hours": 8.5,
+      "scheduled_hours": 8.5,
+      "remaining_hours": 0.5,
+      "required_tasks_feasible": true,
+      "all_tasks_feasible": false
+    }
+  },
+  "tool_calls": [
+    "read_user_profile",
+    "read_opportunity",
+    "read_application_history",
+    "read_previous_opportunity",
+    "read_event_changes",
+    "read_calendar_availability",
+    "read_personalized_schedule"
+  ],
+  "evidence_validation": {
+    "valid": true,
+    "verified_sources": [
+      "application_history",
+      "calendar",
+      "event_changes",
+      "opportunity",
+      "previous_opportunity",
+      "schedule",
+      "user_profile"
+    ],
+    "missing_sources": [],
+    "enriched_sources": [],
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": [],
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 25.293,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

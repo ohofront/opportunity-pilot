@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "project": "OpportunityPilot",
+  "execution_mode": "SIMULATION",
+  "trace_count": 12,
+  "traces": [
+    {
+      "case_id": "B01",
+      "name": "Relevant new opportunity",
+      "decision": "ACT",
+      "llm_called": true,
+      "filename": "B01_trace.json",
+      "event_id": "936bbf9c-9270-4f69-8856-8a553e200e93"
+    },
+    {
+      "case_id": "B02",
+      "name": "Material deadline change",
+      "decision": "ACT",
+      "llm_called": true,
+      "filename": "B02_trace.json",
+      "event_id": "60333696-437d-46fd-8051-751a838d2242"
+    },
+    {
+      "case_id": "B03",
+      "name": "Additional deliverable",
+      "decision": "ACT",
+      "llm_called": true,
+      "filename": "B03_trace.json",
+      "event_id": "4cc8ca08-4fa2-4b4e-80ed-bce3c4dd4bed"
+    },
+    {
+      "case_id": "B04",
+      "name": "Duplicate opportunity",
+      "decision": "SILENT",
+      "llm_called": false,
+      "filename": "B04_trace.json",
+      "event_id": "76032ddd-b299-4d47-a1b7-460b477d0304"
+    },
+    {
+      "case_id": "B05",
+      "name": "Cosmetic description change",
+      "decision": "SILENT",
+      "llm_called": true,
+      "filename": "B05_trace.json",
+      "event_id": "a61f0438-e411-4b45-8176-4bb9e72d162a"
+    },
+    {
+      "case_id": "B06",
+      "name": "Stale opportunity version",
+      "decision": "SILENT",
+      "llm_called": false,
+      "filename": "B06_trace.json",
+      "event_id": "d4f2c7bc-a98e-4e10-833f-5d1edc6f2802"
+    },
+    {
+      "case_id": "B07",
+      "name": "User rejected participation",
+      "decision": "SILENT",
+      "llm_called": false,
+      "filename": "B07_trace.json",
+      "event_id": "1612b4de-f522-4be6-b103-01b3519155c2"
+    },
+    {
+      "case_id": "B08",
+      "name": "User withdrew participation",
+      "decision": "SILENT",
+      "llm_called": false,
+      "filename": "B08_trace.json",
+      "event_id": "a5191f7d-1658-423b-894f-b704890503cd"
+    },
+    {
+      "case_id": "B09",
+      "name": "Closed opportunity",
+      "decision": "SILENT",
+      "llm_called": false,
+      "filename": "B09_trace.json",
+      "event_id": "56dd5f9c-732a-485b-81b3-857261f57b4b"
+    },
+    {
+      "case_id": "B10",
+      "name": "Missing application history",
+      "decision": "HOLD",
+      "llm_called": false,
+      "filename": "B10_trace.json",
+      "event_id": "c3c2a245-4e9e-47e5-8d50-fc864e1b5ea0"
+    },
+    {
+      "case_id": "B11",
+      "name": "Conflicting same-version payload",
+      "decision": "HOLD",
+      "llm_called": false,
+      "filename": "B11_trace.json",
+      "event_id": "9dfe88f3-a014-4955-9f58-15ddf851c98e"
+    },
+    {
+      "case_id": "B12",
+      "name": "Invalid evidence provenance",
+      "decision": "HOLD",
+      "llm_called": true,
+      "filename": "B12_trace.json",
+      "event_id": "5224cb2b-1392-4249-be44-937982a5bbcf"
+    }
+  ],
+  "limitations": [
+    "Sanitized exports from synthetic replay events.",
+    "Raw user profiles and tool responses are omitted.",
+    "Fault-injection traces are explicitly labeled.",
+    "No real external calendar actions were executed.",
+    "Manual privacy review is required before publication."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B10",
+  "case_name": "Missing application history",
+  "event_id": "c3c2a245-4e9e-47e5-8d50-fc864e1b5ea0",
+  "agent_run_id": null,
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "USER_CONTEXT_UNAVAILABLE",
+    "version": 4,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": null,
+    "user_context_changed": null
+  },
+  "decision": {
+    "expected": "HOLD",
+    "actual": "HOLD",
+    "llm_called": false,
+    "eligible": null,
+    "relevance_score": null,
+    "reason": "사용자 프로필 또는 지원 이력을 확인할 수 없습니다.",
+    "change_summary": null,
+    "requires_approval": null,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [],
+  "evidence_validation": {
+    "valid": null,
+    "verified_sources": null,
+    "missing_sources": null,
+    "enriched_sources": null,
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": null,
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 0.002,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

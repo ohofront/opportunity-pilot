@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "replay_time": "2026-12-14T20:00:00+09:00",
+  "opportunity_id": "hackathon-001",
+  "cases": [
+    {
+      "id": "B01",
+      "name": "Relevant new opportunity",
+      "mutation": "none",
+      "expected_decision": "ACT",
+      "expected_llm_called": true,
+      "mode": "live",
+      "requires_baseline": false
+    },
+    {
+      "id": "B02",
+      "name": "Material deadline change",
+      "mutation": "shorten_deadline",
+      "expected_decision": "ACT",
+      "expected_llm_called": true,
+      "mode": "live",
+      "requires_baseline": true
+    },
+    {
+      "id": "B03",
+      "name": "Additional deliverable",
+      "mutation": "add_deliverable",
+      "expected_decision": "ACT",
+      "expected_llm_called": true,
+      "mode": "live",
+      "requires_baseline": true
+    },
+    {
+      "id": "B04",
+      "name": "Duplicate opportunity",
+      "mutation": "none",
+      "expected_decision": "SILENT",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B05",
+      "name": "Cosmetic description change",
+      "mutation": "cosmetic_change",
+      "expected_decision": "SILENT",
+      "expected_llm_called": true,
+      "mode": "live",
+      "requires_baseline": true
+    },
+    {
+      "id": "B06",
+      "name": "Stale opportunity version",
+      "mutation": "stale_version",
+      "expected_decision": "SILENT",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B07",
+      "name": "User rejected participation",
+      "mutation": "user_rejected",
+      "expected_decision": "SILENT",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B08",
+      "name": "User withdrew participation",
+      "mutation": "user_withdrawn",
+      "expected_decision": "SILENT",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B09",
+      "name": "Closed opportunity",
+      "mutation": "closed_opportunity",
+      "expected_decision": "SILENT",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B10",
+      "name": "Missing application history",
+      "mutation": "missing_history",
+      "expected_decision": "HOLD",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B11",
+      "name": "Conflicting same-version payload",
+      "mutation": "version_conflict",
+      "expected_decision": "HOLD",
+      "expected_llm_called": false,
+      "mode": "policy",
+      "requires_baseline": true
+    },
+    {
+      "id": "B12",
+      "name": "Invalid evidence provenance",
+      "mutation": "invalid_evidence",
+      "expected_decision": "HOLD",
+      "expected_llm_called": true,
+      "mode": "fault_injection",
+      "requires_baseline": false
+    }
+  ]
+}

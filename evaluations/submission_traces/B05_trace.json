@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B05",
+  "case_name": "Cosmetic description change",
+  "event_id": "a61f0438-e411-4b45-8176-4bb9e72d162a",
+  "agent_run_id": "b2f6a2ed-a6c3-48b2-885e-1b3fc12015af",
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_UPDATED",
+    "version": 5,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": true,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "SILENT",
+    "actual": "SILENT",
+    "llm_called": true,
+    "eligible": true,
+    "relevance_score": 92,
+    "reason": "공고 설명문의 앞뒤 공백만 변경되었으며 사용자 문맥 및 실질적인 공고 정보에는 변경이 없어 개입하지 않습니다.",
+    "change_summary": "설명문의 공백 변경",
+    "requires_approval": false,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [
+    "read_user_profile",
+    "read_opportunity",
+    "read_application_history",
+    "read_calendar_availability",
+    "read_previous_opportunity",
+    "read_event_changes",
+    "read_personalized_schedule"
+  ],
+  "evidence_validation": {
+    "valid": true,
+    "verified_sources": [
+      "application_history",
+      "calendar",
+      "event_changes",
+      "opportunity",
+      "previous_opportunity",
+      "schedule",
+      "user_profile"
+    ],
+    "missing_sources": [],
+    "enriched_sources": [],
+    "decision_policy": "COSMETIC_DESCRIPTION_CHANGE",
+    "decision_before_cosmetic_policy": "ACT",
+    "errors": [],
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 20.78,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

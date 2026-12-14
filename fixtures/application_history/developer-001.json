@@ -1,0 +1,32 @@
+{
+  "user_id": "developer-001",
+  "version": 1,
+  "applications": [
+    {
+      "opportunity_id": "hackathon-001",
+      "status": "IN_PROGRESS",
+      "registration_completed": true,
+      "completed_tasks": [
+        "Project repository initialization",
+        "Development environment setup",
+        "Deep Agents decision engine",
+        "Persistent event ledger",
+        "Context-aware change analysis"
+      ],
+      "pending_tasks": [
+        "Personalization workflow",
+        "Human approval workflow",
+        "Reproducible evaluation report",
+        "Frontend dashboard",
+        "Project document",
+        "Demo video",
+        "Final submission"
+      ],
+      "preferences": {
+        "allow_duplicate_registration": false,
+        "notify_material_changes": true,
+        "notify_cosmetic_changes": false
+      }
+    }
+  ]
+}

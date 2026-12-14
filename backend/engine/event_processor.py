@@ -11,6 +11,8 @@ from backend.engine.ledger import (
     fingerprint,
     utc_now,
 )
+from backend.services.context_store import ContextStore
+from backend.services.user_context import read_user_context
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +33,7 @@ class EventProcessor:
     ):
         self.ledger = ledger or EventLedger()
         self.agent_runner = agent_runner or run_agent
+        self.context_store = ContextStore(self.ledger)
 
     def save_result(
         self,
@@ -116,6 +119,7 @@ class EventProcessor:
             )
 
         try:
+
             opportunity = json.loads(
                 path.read_text(encoding="utf-8")
             )
@@ -129,7 +133,8 @@ class EventProcessor:
             if opportunity["version"] < 1:
                 raise ValueError("Invalid version")
 
-        except (ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError):
+
             return self.save_result(
                 event,
                 {
@@ -148,6 +153,7 @@ class EventProcessor:
         event["version"] = opportunity["version"]
         event["fingerprint"] = current_hash
 
+        # Reject stale opportunity versions.
         if previous is not None:
 
             if opportunity["version"] < previous["version"]:
@@ -159,25 +165,6 @@ class EventProcessor:
                     {
                         "decision": "SILENT",
                         "reason": "이미 더 최신 버전이 저장되어 있습니다.",
-                        "llm_called": False,
-                    },
-                )
-
-            if (
-                current_hash == previous["fingerprint"]
-                and previous["decision"] != "HOLD"
-            ):
-
-                event["event_type"] = "DUPLICATE_EVENT"
-
-                return self.save_result(
-                    event,
-                    {
-                        "decision": "SILENT",
-                        "reason": (
-                            "이전에 처리한 동일한 공고입니다. "
-                            "새로운 정보가 없어 개입하지 않습니다."
-                        ),
                         "llm_called": False,
                     },
                 )
@@ -198,22 +185,161 @@ class EventProcessor:
                     },
                 )
 
-            if current_hash != previous["fingerprint"]:
+        # Read the current user context.
+        current_context = read_user_context(
+            opportunity_id
+        )
 
-                event["event_type"] = "OPPORTUNITY_UPDATED"
+        if current_context.get("available") is not True:
 
-                event["changes"] = self.detect_changes(
-                    previous["payload"],
-                    opportunity,
-                )
+            event["event_type"] = "USER_CONTEXT_UNAVAILABLE"
 
-            else:
-                event["event_type"] = "OPPORTUNITY_RETRY"
+            return self.save_result(
+                event,
+                {
+                    "decision": "HOLD",
+                    "reason": "사용자 프로필 또는 지원 이력을 확인할 수 없습니다.",
+                    "llm_called": False,
+                },
+            )
 
-        else:
+        previous_context = self.context_store.get(
+            opportunity_id
+        )
+
+        context_hash = current_context["fingerprint"]
+
+        event["user_context_fingerprint"] = context_hash
+
+        opportunity_changed = (
+            previous is not None
+            and current_hash != previous["fingerprint"]
+        )
+
+        context_changed = (
+            previous_context is not None
+            and context_hash != previous_context["fingerprint"]
+        )
+
+        context_initialized = (
+            previous_context is None
+        )
+
+        event["opportunity_changed"] = opportunity_changed
+        event["user_context_changed"] = context_changed
+        event["user_context_initialized"] = context_initialized
+
+        event["changes"] = []
+        event["user_context_changes"] = []
+
+        if opportunity_changed:
+
+            event["changes"] = self.detect_changes(
+                previous["payload"],
+                opportunity,
+            )
+
+        if context_changed:
+
+            event["user_context_changes"] = self.detect_context_changes(
+                previous_context["payload"],
+                current_context["data"],
+            )
+
+        # Classify the event.
+        if previous is None:
+
             event["event_type"] = "OPPORTUNITY_CREATED"
 
-        if opportunity.get("status") != "open":
+        elif opportunity_changed:
+
+            event["event_type"] = "OPPORTUNITY_UPDATED"
+
+        elif context_changed:
+
+            event["event_type"] = "USER_CONTEXT_UPDATED"
+
+        elif context_initialized:
+
+            event["event_type"] = "USER_CONTEXT_INITIALIZED"
+
+        elif previous["decision"] == "HOLD":
+
+            event["event_type"] = "OPPORTUNITY_RETRY"
+
+        else:
+
+            event["event_type"] = "DUPLICATE_EVENT"
+
+            return self.save_result(
+                event,
+                {
+                    "decision": "SILENT",
+                    "reason": (
+                        "공고와 사용자 문맥이 모두 동일하여 "
+                        "불필요한 재평가를 수행하지 않습니다."
+                    ),
+                    "llm_called": False,
+                },
+            )
+
+        # USER_DECISION_RESPECT_POLICY
+        # Explicit rejection and withdrawal are hard constraints.
+        # No LLM is needed to respect an explicit user decision.
+        application = current_context["data"].get(
+            "application_history",
+            {},
+        )
+
+        application_status = application.get("status")
+
+        if (
+            application.get("opportunity_id") == opportunity_id
+            and application_status in {
+                "REJECTED",
+                "WITHDRAWN",
+            }
+        ):
+
+            result = {
+                "decision": "SILENT",
+                "opportunity_id": opportunity_id,
+                "eligible": None,
+                "relevance_score": 0,
+                "reason": (
+                    "사용자가 이미 참여를 거절하거나 "
+                    "철회한 공고이므로 개입하지 않습니다."
+                ),
+                "evidence": [
+                    {
+                        "source_id": "application_history",
+                        "fact": (
+                            "사용자 지원 상태: "
+                            + application_status
+                        ),
+                    }
+                ],
+                "next_steps": [],
+                "deliverable_checklist": [],
+                "requires_approval": False,
+                "change_summary": "",
+                "impact_analysis": [],
+                "revised_plan": [],
+                "schedule": None,
+                "evidence_validation": {
+                    "valid": None,
+                    "skipped": True,
+                    "reason": (
+                        "Deterministic application status policy."
+                    ),
+                },
+                "decision_source": "deterministic_policy",
+                "policy": "USER_DECISION_RESPECT",
+                "llm_called": False,
+            }
+
+        # Closed opportunities do not require preparation.
+        elif opportunity.get("status") != "open":
 
             result = {
                 "decision": "SILENT",
@@ -224,11 +350,32 @@ class EventProcessor:
         else:
 
             try:
+
                 agent_decision = self.agent_runner(
-                    opportunity_id
+                    opportunity_id,
+                    event_context={
+                        **event,
+
+                        "previous_opportunity": (
+                            previous["payload"]
+                            if previous is not None
+                            else None
+                        ),
+
+                        "previous_user_context": (
+                            previous_context["payload"]
+                            if previous_context is not None
+                            else None
+                        ),
+
+                        "current_user_context": (
+                            current_context["data"]
+                        ),
+                    },
                 )
 
                 result = agent_decision.model_dump()
+
                 result["llm_called"] = True
 
             except Exception as exc:
@@ -247,10 +394,19 @@ class EventProcessor:
                     },
                 )
 
-        self.ledger.save_opportunity(
-            opportunity,
-            result["decision"],
-        )
+        # Preserve the previous successful snapshot on HOLD.
+        # This allows the original change to be retried.
+        if result["decision"] != "HOLD":
+
+            self.ledger.save_opportunity(
+                opportunity,
+                result["decision"],
+            )
+
+            self.context_store.save(
+                opportunity_id,
+                current_context,
+            )
 
         return self.save_result(
             event,
@@ -278,6 +434,51 @@ class EventProcessor:
                     "field": key,
                     "before": previous.get(key),
                     "after": current.get(key),
+                })
+
+        return changes
+
+    @staticmethod
+    def detect_context_changes(
+        previous: dict,
+        current: dict,
+        prefix: str = "",
+    ) -> list[dict]:
+
+        changes = []
+
+        for key in sorted(
+            set(previous) | set(current)
+        ):
+
+            field = (
+                f"{prefix}.{key}"
+                if prefix
+                else key
+            )
+
+            before = previous.get(key)
+            after = current.get(key)
+
+            if (
+                isinstance(before, dict)
+                and isinstance(after, dict)
+            ):
+
+                changes.extend(
+                    EventProcessor.detect_context_changes(
+                        before,
+                        after,
+                        field,
+                    )
+                )
+
+            elif before != after:
+
+                changes.append({
+                    "field": field,
+                    "before": before,
+                    "after": after,
                 })
 
         return changes

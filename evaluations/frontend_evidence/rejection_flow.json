@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project": "OpportunityPilot",
+  "scenario": "Frontend user rejection",
+  "generated_at": "2026-12-14T16:34:51.811469+00:00",
+  "replay": {
+    "mode": "FIXED_TIME_REPLAY",
+    "replay_time": "2026-12-14T20:00:00+09:00",
+    "session_id": "ac74e7fa-7a62-4f65-9c81-ef6d3a7ea6e5",
+    "simulation": true,
+    "external_actions_enabled": false,
+    "model_mode": "LIVE",
+    "isolated_database": true
+  },
+  "approval_id": "68d0185c-4686-4248-a314-23fc1ac16e89",
+  "approval_status": "REJECTED",
+  "decision_reason": "I do not want to register this schedule.",
+  "proposed_event_count": 9,
+  "registered_event_count": 0,
+  "audit_event_types": [
+    "APPROVAL_REQUESTED",
+    "APPROVAL_REJECTED",
+    "EXECUTION_BLOCKED"
+  ],
+  "external_action_executed": false,
+  "status": "PASS"
+}

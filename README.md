@@ -134,3 +134,62 @@ records are intentionally persisted.
   are outside the current implementation scope.
 - Historical evaluation reports may reference dirty working trees.
 - The replay server is designed for local single-user demonstration.
+
+## Frontend Dashboard
+
+OpportunityPilot includes a Next.js dashboard for interacting
+with the event-driven personal agent.
+
+### Features
+
+- Opportunity analysis and evidence inspection
+- ACT, SILENT, and HOLD decision visualization
+- Personalized preparation schedules
+- Explicit human approval and rejection
+- Separate simulated action execution
+- Execution audit history
+- Archived trace and evaluation exploration
+
+### Run the dashboard
+
+Terminal 1 (repository root):
+
+```bash
+source .venv/bin/activate
+python -m uvicorn backend.replay_server:app \
+  --host 127.0.0.1 --port 8001
+```
+
+Terminal 2 (repository root):
+
+```bash
+cd frontend
+npm ci
+cp .env.example .env.local
+npm run dev -- --port 3000
+```
+
+Open http://localhost:3000.
+
+See [Frontend README](frontend/README.md)
+for production build instructions and limitations.
+
+### Frontend verification
+
+| Scenario | Observed result |
+|---|---|
+| Production build | PASS |
+| Dashboard routing | 6/6 HTTP 200 |
+| New opportunity analysis | ACT |
+| Duplicate opportunity | SILENT, no LLM invocation |
+| Approved simulated execution | 9 calendar events |
+| Rejected action execution attempt | HTTP 409 |
+| Calendar events after rejection | 0 |
+
+Additional frontend evidence is stored in:
+
+- `evaluations/frontend_evidence/approval_flow.json`
+- `evaluations/frontend_evidence/rejection_flow.json`
+
+These two verification records are separate from the
+13 archived submission traces.

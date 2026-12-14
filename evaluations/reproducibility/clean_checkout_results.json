@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project": "OpportunityPilot",
+  "generated_at": "2026-12-14T21:46:59.545861+00:00",
+  "git_commit": "d994cdb58c7b542d890fd56e91d5fbca81f23b55",
+  "git_dirty": false,
+  "python_version": "3.15.2",
+  "mode": "offline",
+  "execution_mode": "SIMULATION",
+  "status": "PASS",
+  "automated_tests": {
+    "name": "automated_tests",
+    "status": "PASS",
+    "discovered": 92,
+    "total": 92,
+    "passed": 92,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "pass_rate": 100.0,
+    "duration_seconds": 3.946,
+    "llm_mode": "offline"
+  },
+  "live_agent_e2e": {
+    "name": "live_agent_e2e",
+    "status": "NOT_RUN",
+    "reason": "Live evaluation not requested."
+  }
+}

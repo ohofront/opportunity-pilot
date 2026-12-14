@@ -193,3 +193,29 @@ Additional frontend evidence is stored in:
 
 These two verification records are separate from the
 13 archived submission traces.
+
+## Technical Documentation
+
+- [System Architecture](docs/architecture.md)
+- [Reproducibility Report](docs/reproducibility.md)
+- [Demonstration Guide](docs/demo-guide.md)
+- [Implementation Scope and Limitations](docs/limitations.md)
+
+### Clean Checkout Verification
+
+Independent verification was performed on December 15, 2026,
+using commit d994cdb58c7b542d890fd56e91d5fbca81f23b55.
+
+- Offline automated tests: 92/92 PASS
+- Python dependency consistency: PASS
+- Frontend dependency installation: PASS
+- ESLint and TypeScript: PASS
+- Production build: PASS
+- Archived trace SHA-256 integrity: 13/13 PASS
+- Frontend evidence consistency: 2/2 PASS
+
+Clean-checkout reports are preserved separately in
+`evaluations/reproducibility/`.
+
+Historical live evaluation results were not rerun
+in the independent verification checkout.

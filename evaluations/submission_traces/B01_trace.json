@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B01",
+  "case_name": "Relevant new opportunity",
+  "event_id": "936bbf9c-9270-4f69-8856-8a553e200e93",
+  "agent_run_id": "cb781a28-8d2a-425f-ba5c-82d4f85b718f",
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_CREATED",
+    "version": 4,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": false,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "ACT",
+    "actual": "ACT",
+    "llm_called": true,
+    "eligible": true,
+    "relevance_score": 90,
+    "reason": "사용자는 현재 'LangChain Personal Agent Hackathon'에 등록되어 있으며, 고용 상태와 참여 모드가 기회 자격 조건과 일치합니다. 사용자의 목표 중 'Hackathon Awards'와 'AI Engineering'이 해당 해커톤 주제와 부합합니다. 현재 남은 작업 중 필수 작업들은 모두 스케줄에 배정되어 있으며, 제한된 가용 시간 내에서 완료 가능하도록 계획되어 있습니다. 다만, 선택적 작업인 'Frontend dashboard'는 시간 부족으로 스케줄에 포함되지 않았습니다. 따라서 필수 작업 우선으로 준비를 진행하는 것이 현실적입니다.",
+    "change_summary": "",
+    "requires_approval": false,
+    "next_steps_count": 3,
+    "schedule_summary": {
+      "total_available_hours": 9.0,
+      "total_estimated_hours": 11.0,
+      "required_hours": 8.5,
+      "scheduled_hours": 8.5,
+      "remaining_hours": 0.5,
+      "required_tasks_feasible": true,
+      "all_tasks_feasible": false
+    }
+  },
+  "tool_calls": [
+    "read_user_profile",
+    "read_opportunity",
+    "read_application_history",
+    "read_calendar_availability",
+    "read_personalized_schedule"
+  ],
+  "evidence_validation": {
+    "valid": true,
+    "verified_sources": [
+      "application_history",
+      "calendar",
+      "opportunity",
+      "schedule",
+      "user_profile"
+    ],
+    "missing_sources": [],
+    "enriched_sources": [],
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": [],
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 20.048,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

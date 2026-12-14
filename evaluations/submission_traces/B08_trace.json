@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B08",
+  "case_name": "User withdrew participation",
+  "event_id": "a5191f7d-1658-423b-894f-b704890503cd",
+  "agent_run_id": null,
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "USER_CONTEXT_UPDATED",
+    "version": 4,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": false,
+    "user_context_changed": true
+  },
+  "decision": {
+    "expected": "SILENT",
+    "actual": "SILENT",
+    "llm_called": false,
+    "eligible": null,
+    "relevance_score": 0,
+    "reason": "사용자가 이미 참여를 거절하거나 철회한 공고이므로 개입하지 않습니다.",
+    "change_summary": "",
+    "requires_approval": false,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [],
+  "evidence_validation": {
+    "valid": null,
+    "verified_sources": null,
+    "missing_sources": null,
+    "enriched_sources": null,
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": null,
+    "skipped": true
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 0.005,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

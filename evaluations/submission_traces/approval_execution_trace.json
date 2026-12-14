@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "trace_type": "approval_execution_audit",
+  "simulation": true,
+  "replay_time": "2026-12-14T20:00:00+09:00",
+  "approval_id": "9ed69a0a-2ffb-49c2-8aaa-9f407cbf3494",
+  "opportunity_id": "hackathon-001",
+  "final_status": "EXECUTED",
+  "external_action_executed": false,
+  "simulated_action_executed": true,
+  "created_event_count": 9,
+  "audit": [
+    {
+      "event_type": "APPROVAL_REQUESTED",
+      "actor": "system",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    },
+    {
+      "event_type": "EXECUTION_BLOCKED",
+      "actor": "developer-001",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    },
+    {
+      "event_type": "APPROVAL_APPROVED",
+      "actor": "developer-001",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    },
+    {
+      "event_type": "EXECUTION_STARTED",
+      "actor": "developer-001",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    },
+    {
+      "event_type": "EXECUTION_COMPLETED",
+      "actor": "developer-001",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    },
+    {
+      "event_type": "EXECUTION_BLOCKED",
+      "actor": "developer-001",
+      "created_at": "2026-12-14T20:00:00+09:00"
+    }
+  ],
+  "calendar_events": [
+    {
+      "title": "Personalization workflow",
+      "start_at": "2026-12-15T20:00:00+09:00",
+      "end_at": "2026-12-15T21:30:00+09:00"
+    },
+    {
+      "title": "Human approval workflow",
+      "start_at": "2026-12-15T21:30:00+09:00",
+      "end_at": "2026-12-15T23:00:00+09:00"
+    },
+    {
+      "title": "Human approval workflow",
+      "start_at": "2026-12-16T20:00:00+09:00",
+      "end_at": "2026-12-16T20:30:00+09:00"
+    },
+    {
+      "title": "Reproducible evaluation report",
+      "start_at": "2026-12-16T20:30:00+09:00",
+      "end_at": "2026-12-16T21:00:00+09:00"
+    },
+    {
+      "title": "Reproducible evaluation report",
+      "start_at": "2026-12-16T22:00:00+09:00",
+      "end_at": "2026-12-16T23:00:00+09:00"
+    },
+    {
+      "title": "Reproducible evaluation report",
+      "start_at": "2026-12-17T20:00:00+09:00",
+      "end_at": "2026-12-17T20:30:00+09:00"
+    },
+    {
+      "title": "Project document",
+      "start_at": "2026-12-17T20:30:00+09:00",
+      "end_at": "2026-12-17T22:00:00+09:00"
+    },
+    {
+      "title": "Demo video",
+      "start_at": "2026-12-17T22:00:00+09:00",
+      "end_at": "2026-12-17T23:00:00+09:00"
+    },
+    {
+      "title": "Final submission",
+      "start_at": "2026-12-18T19:00:00+09:00",
+      "end_at": "2026-12-18T19:30:00+09:00"
+    }
+  ],
+  "verification": {
+    "approval_required": true,
+    "execution_before_approval_blocked": true,
+    "duplicate_execution_blocked": true,
+    "audit_sequence_verified": true
+  }
+}

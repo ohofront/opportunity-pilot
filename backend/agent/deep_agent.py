@@ -17,6 +17,11 @@ from pydantic import BaseModel, Field
 from backend.agent.prompts import SYSTEM_PROMPT
 from backend.agent.tools import AGENT_TOOLS
 from backend.engine.validator import validate_evidence
+from backend.engine.evidence_enricher import (
+    collect_update_evidence,
+    enrich_evidence,
+    is_cosmetic_description_update,
+)
 from backend.services.application_history import get_application
 from backend.services.calendar_service import calculate_availability
 from backend.services.scheduler import generate_schedule
@@ -837,12 +842,54 @@ def run_agent(
             ):
                 required_sources.add("user_context_changes")
 
-        validation = validate_evidence(
+        # Updated decisions require grounded change evidence.
+        grounded = {}
+
+        validation_tool_calls = list(tool_calls)
+
+        if event["event_type"] == "OPPORTUNITY_UPDATED":
+
+            required_sources.update({
+                "previous_opportunity",
+                "event_changes",
+            })
+
+            grounded = collect_update_evidence(
+                tool_messages=tool_messages,
+                event=event,
+                opportunity_id=opportunity_id,
+            )
+
+            update_sources = {
+                "previous_opportunity": "read_previous_opportunity",
+                "event_changes": "read_event_changes",
+            }
+
+            # A successful tool name alone is insufficient
+            # when its returned change data is invalid.
+
+            for source_id, tool_name in update_sources.items():
+
+                if source_id not in grounded:
+
+                    validation_tool_calls = [
+                        name
+                        for name in validation_tool_calls
+                        if name != tool_name
+                    ]
+
+        evidence, enriched_sources = enrich_evidence(
             evidence=[
                 item.model_dump()
                 for item in decision.evidence
             ],
-            tool_calls=tool_calls,
+            grounded=grounded,
+            required_sources=required_sources,
+        )
+
+        validation = validate_evidence(
+            evidence=evidence,
+            tool_calls=validation_tool_calls,
             required_sources=required_sources,
         )
 
@@ -851,6 +898,7 @@ def run_agent(
             "verified_sources": validation["verified_sources"],
             "missing_sources": validation["missing_sources"],
             "errors": validation["errors"],
+            "enriched_sources": enriched_sources,
         }
 
         if not validation["valid"]:
@@ -889,6 +937,47 @@ def run_agent(
                     "skipped": True,
                     "reason": "Decision already on HOLD.",
                 }
+            }
+        )
+
+    # Apply the narrow cosmetic-update policy only
+    # after successful evidence validation.
+    if (
+        decision.decision != "HOLD"
+        and decision.evidence_validation.get("valid") is True
+        and is_cosmetic_description_update(
+            tool_messages=tool_messages,
+            event=event,
+            opportunity_id=opportunity_id,
+        )
+    ):
+
+        previous_decision = decision.decision
+
+        decision = decision.model_copy(
+            update={
+                "decision": "SILENT",
+                "reason": (
+                    "공고 설명문의 앞뒤 공백만 변경되었으며 "
+                    "사용자 문맥 및 실질적인 공고 정보에는 "
+                    "변경이 없어 개입하지 않습니다."
+                ),
+                "change_summary": "설명문의 공백 변경",
+                "impact_analysis": [],
+                "revised_plan": [],
+                "next_steps": [],
+                "deliverable_checklist": [],
+                "requires_approval": False,
+                "schedule": None,
+                "evidence_validation": {
+                    **decision.evidence_validation,
+                    "decision_before_cosmetic_policy": (
+                        previous_decision
+                    ),
+                    "decision_policy": (
+                        "COSMETIC_DESCRIPTION_CHANGE"
+                    ),
+                },
             }
         )
 

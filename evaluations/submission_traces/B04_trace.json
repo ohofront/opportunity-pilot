@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B04",
+  "case_name": "Duplicate opportunity",
+  "event_id": "76032ddd-b299-4d47-a1b7-460b477d0304",
+  "agent_run_id": null,
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "DUPLICATE_EVENT",
+    "version": 4,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": false,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "SILENT",
+    "actual": "SILENT",
+    "llm_called": false,
+    "eligible": null,
+    "relevance_score": null,
+    "reason": "공고와 사용자 문맥이 모두 동일하여 불필요한 재평가를 수행하지 않습니다.",
+    "change_summary": null,
+    "requires_approval": null,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [],
+  "evidence_validation": {
+    "valid": null,
+    "verified_sources": null,
+    "missing_sources": null,
+    "enriched_sources": null,
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": null,
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 0.005,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

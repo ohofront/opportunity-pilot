@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B09",
+  "case_name": "Closed opportunity",
+  "event_id": "56dd5f9c-732a-485b-81b3-857261f57b4b",
+  "agent_run_id": null,
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_UPDATED",
+    "version": 5,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": true,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "SILENT",
+    "actual": "SILENT",
+    "llm_called": false,
+    "eligible": null,
+    "relevance_score": null,
+    "reason": "현재 지원 가능한 상태의 공고가 아닙니다.",
+    "change_summary": null,
+    "requires_approval": null,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [],
+  "evidence_validation": {
+    "valid": null,
+    "verified_sources": null,
+    "missing_sources": null,
+    "enriched_sources": null,
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": null,
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 0.004,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

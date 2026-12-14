@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "project": "OpportunityPilot",
+  "execution_mode": "SIMULATION",
+  "decision_trace_count": 12,
+  "approval_trace_count": 1,
+  "total_trace_count": 13,
+  "traces": [
+    {
+      "id": "B01",
+      "type": "decision",
+      "name": "Relevant new opportunity",
+      "decision": "ACT",
+      "filename": "B01_trace.json",
+      "sha256": "32c8e74338ed2e653efe1a5110fe270baaba46fb5edcde3216aea909540b04ac"
+    },
+    {
+      "id": "B02",
+      "type": "decision",
+      "name": "Material deadline change",
+      "decision": "ACT",
+      "filename": "B02_trace.json",
+      "sha256": "a69d51afd9f32e4564a963bad5f3a9b61d342749337d327c2bab5e9245a8192c"
+    },
+    {
+      "id": "B03",
+      "type": "decision",
+      "name": "Additional deliverable",
+      "decision": "ACT",
+      "filename": "B03_trace.json",
+      "sha256": "70c81abdf6d2e4b5265931ef9db7515c75a884f0a624f4619c91d476073de033"
+    },
+    {
+      "id": "B04",
+      "type": "decision",
+      "name": "Duplicate opportunity",
+      "decision": "SILENT",
+      "filename": "B04_trace.json",
+      "sha256": "b05138714a7ac9c7b7311b2b03d48ab0bd4e57a7ab477d7544717e21321a2c52"
+    },
+    {
+      "id": "B05",
+      "type": "decision",
+      "name": "Cosmetic description change",
+      "decision": "SILENT",
+      "filename": "B05_trace.json",
+      "sha256": "303f3aca737fdc380569d290c327b04ae7d11caf2abc3948b8f7a6bcb714595f"
+    },
+    {
+      "id": "B06",
+      "type": "decision",
+      "name": "Stale opportunity version",
+      "decision": "SILENT",
+      "filename": "B06_trace.json",
+      "sha256": "81925ac57b0b2b90885d319260e5e4fbc9a1df5a1334f98eb7e3a9ee885a4039"
+    },
+    {
+      "id": "B07",
+      "type": "decision",
+      "name": "User rejected participation",
+      "decision": "SILENT",
+      "filename": "B07_trace.json",
+      "sha256": "f5c0395fcfd2d3b1788861e0e904bbbc945ab50b73b4b1434b2dd22f77ffbf98"
+    },
+    {
+      "id": "B08",
+      "type": "decision",
+      "name": "User withdrew participation",
+      "decision": "SILENT",
+      "filename": "B08_trace.json",
+      "sha256": "e98d3089353be916a7131bdfddcf6a57f05263477dc45d994c90ff6c2dd5fa6c"
+    },
+    {
+      "id": "B09",
+      "type": "decision",
+      "name": "Closed opportunity",
+      "decision": "SILENT",
+      "filename": "B09_trace.json",
+      "sha256": "2dafaca5302ac465cf66dc2f9caa0216a19dd61f6d7c0b360ff85eb22fa04c83"
+    },
+    {
+      "id": "B10",
+      "type": "decision",
+      "name": "Missing application history",
+      "decision": "HOLD",
+      "filename": "B10_trace.json",
+      "sha256": "816fd257aa49470f97e3b3fff5fccee8f7c365dbca0fc96add2ee5923eb8b787"
+    },
+    {
+      "id": "B11",
+      "type": "decision",
+      "name": "Conflicting same-version payload",
+      "decision": "HOLD",
+      "filename": "B11_trace.json",
+      "sha256": "4f388f27cdf4257a416d5400532527bc6e138e1d4254d304a048119dd4e2ddcc"
+    },
+    {
+      "id": "B12",
+      "type": "decision",
+      "name": "Invalid evidence provenance",
+      "decision": "HOLD",
+      "filename": "B12_trace.json",
+      "sha256": "10538e82031010f8efbfa312f36c1fed24d59b9b2c48e5712ae74bfe9b5528b3"
+    },
+    {
+      "id": "A01",
+      "type": "approval_execution",
+      "name": "Human approval and simulated execution",
+      "decision": "EXECUTED",
+      "filename": "approval_execution_trace.json",
+      "sha256": "3c09ec1ea3cec2af71dc875c5c3f6aafda3e5645b90b6c3c5737e072308f0761"
+    }
+  ]
+}

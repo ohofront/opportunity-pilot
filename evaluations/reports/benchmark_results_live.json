@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "project": "OpportunityPilot",
+  "generated_at": "2026-12-14T15:00:09.514363+00:00",
+  "git_commit": "5934c3440a5941bfe51447d42c5e0a5b62597b6d",
+  "git_dirty": true,
+  "python_version": "3.15.2",
+  "mode": "offline_and_live",
+  "execution_mode": "SIMULATION",
+  "status": "PASS",
+  "automated_tests": {
+    "name": "automated_tests",
+    "status": "PASS",
+    "discovered": 92,
+    "total": 92,
+    "passed": 92,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "pass_rate": 100.0,
+    "duration_seconds": 1.481,
+    "llm_mode": "offline"
+  },
+  "live_agent_e2e": {
+    "name": "live_agent_e2e",
+    "status": "PASS",
+    "expected": 19,
+    "total": 19,
+    "passed": 19,
+    "not_run": 0,
+    "pass_rate": 100.0,
+    "duration_seconds": 19.632,
+    "return_code": 0,
+    "llm_mode": "live",
+    "assertions": [
+      {
+        "id": "T112",
+        "description": "Real Deep Agents returns ACT",
+        "status": "PASS"
+      },
+      {
+        "id": "T113",
+        "description": "Evidence provenance validation passed",
+        "status": "PASS"
+      },
+      {
+        "id": "T114",
+        "description": "Verified personalized schedule attached",
+        "status": "PASS"
+      },
+      {
+        "id": "T115",
+        "description": "Approval request automatically created",
+        "status": "PASS"
+      },
+      {
+        "id": "T116",
+        "description": "Initial status is PENDING_APPROVAL",
+        "status": "PASS"
+      },
+      {
+        "id": "T117",
+        "description": "No calendar events before approval",
+        "status": "PASS"
+      },
+      {
+        "id": "T118",
+        "description": "Execution before approval blocked",
+        "status": "PASS"
+      },
+      {
+        "id": "T119",
+        "description": "Explicit approval recorded",
+        "status": "PASS"
+      },
+      {
+        "id": "T120",
+        "description": "Approval alone does not execute",
+        "status": "PASS"
+      },
+      {
+        "id": "T121",
+        "description": "Approved action reaches EXECUTED",
+        "status": "PASS"
+      },
+      {
+        "id": "T122",
+        "description": "All approved calendar events saved",
+        "status": "PASS"
+      },
+      {
+        "id": "T123",
+        "description": "No real external action executed",
+        "status": "PASS"
+      },
+      {
+        "id": "T124",
+        "description": "Duplicate execution blocked",
+        "status": "PASS"
+      },
+      {
+        "id": "T125",
+        "description": "Duplicate event stays silent",
+        "status": "PASS"
+      },
+      {
+        "id": "T126",
+        "description": "Duplicate event creates no approval",
+        "status": "PASS"
+      },
+      {
+        "id": "T127",
+        "description": "Complete execution audit trail preserved",
+        "status": "PASS"
+      },
+      {
+        "id": "T128",
+        "description": "Rejection replay proposal created",
+        "status": "PASS"
+      },
+      {
+        "id": "T129",
+        "description": "User rejection persisted",
+        "status": "PASS"
+      },
+      {
+        "id": "T130",
+        "description": "Rejected action never executes",
+        "status": "PASS"
+      }
+    ]
+  }
+}

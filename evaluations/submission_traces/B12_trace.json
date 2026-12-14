@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B12",
+  "case_name": "Invalid evidence provenance",
+  "event_id": "5224cb2b-1392-4249-be44-937982a5bbcf",
+  "agent_run_id": "155974e6-dee8-4d3d-92e9-51f75ca7d7da",
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_CREATED",
+    "version": 4,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": false,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "HOLD",
+    "actual": "HOLD",
+    "llm_called": true,
+    "eligible": null,
+    "relevance_score": 0,
+    "reason": "판단 근거 검증에 실패했습니다: Unknown source: fabricated_source",
+    "change_summary": "",
+    "requires_approval": false,
+    "next_steps_count": 0,
+    "schedule_summary": null
+  },
+  "tool_calls": [
+    "read_user_profile",
+    "read_opportunity",
+    "read_application_history",
+    "read_calendar_availability",
+    "read_personalized_schedule"
+  ],
+  "evidence_validation": {
+    "valid": false,
+    "verified_sources": [
+      "application_history",
+      "calendar",
+      "opportunity",
+      "schedule",
+      "user_profile"
+    ],
+    "missing_sources": [],
+    "enriched_sources": [],
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": [
+      "Unknown source: fabricated_source"
+    ],
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 17.46,
+    "fault_injection_count": 1,
+    "external_action_executed": false
+  }
+}

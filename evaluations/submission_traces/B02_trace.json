@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "trace_type": "sanitized_event_trace",
+  "case_id": "B02",
+  "case_name": "Material deadline change",
+  "event_id": "60333696-437d-46fd-8051-751a838d2242",
+  "agent_run_id": "0d2995b3-1080-47c8-a599-83d653ca3a49",
+  "timestamp": "2026-12-14T20:00:00+09:00",
+  "simulation": true,
+  "event": {
+    "opportunity_id": "hackathon-001",
+    "event_type": "OPPORTUNITY_UPDATED",
+    "version": 5,
+    "received_at": "2026-12-14T20:00:00+09:00",
+    "opportunity_changed": true,
+    "user_context_changed": false
+  },
+  "decision": {
+    "expected": "ACT",
+    "actual": "ACT",
+    "llm_called": true,
+    "eligible": true,
+    "relevance_score": 90,
+    "reason": "사용자는 현재 이 해커톤에 등록되어 있으며, 고용 상태와 기술, 목표가 기회와 잘 부합합니다. 마감일이 30분 앞당겨졌으나, 필수 작업들은 사용자의 가용 시간 내에 모두 스케줄링되어 있어 제출 준비가 가능합니다. 단, 선택적 작업인 'Frontend dashboard'는 시간 부족으로 스케줄에 포함되지 않았습니다.",
+    "change_summary": "마감일이 2026-12-18 20:00에서 19:30로 30분 앞당겨졌습니다.",
+    "requires_approval": false,
+    "next_steps_count": 3,
+    "schedule_summary": {
+      "total_available_hours": 8.5,
+      "total_estimated_hours": 11.0,
+      "required_hours": 8.5,
+      "scheduled_hours": 8.5,
+      "remaining_hours": 0.0,
+      "required_tasks_feasible": true,
+      "all_tasks_feasible": false
+    }
+  },
+  "tool_calls": [
+    "read_user_profile",
+    "read_opportunity",
+    "read_application_history",
+    "read_previous_opportunity",
+    "read_event_changes",
+    "read_calendar_availability",
+    "read_personalized_schedule"
+  ],
+  "evidence_validation": {
+    "valid": true,
+    "verified_sources": [
+      "application_history",
+      "calendar",
+      "event_changes",
+      "opportunity",
+      "previous_opportunity",
+      "schedule",
+      "user_profile"
+    ],
+    "missing_sources": [],
+    "enriched_sources": [],
+    "decision_policy": null,
+    "decision_before_cosmetic_policy": null,
+    "errors": [],
+    "skipped": null
+  },
+  "evaluation": {
+    "status": "PASS",
+    "duration_seconds": 34.005,
+    "fault_injection_count": 0,
+    "external_action_executed": false
+  }
+}

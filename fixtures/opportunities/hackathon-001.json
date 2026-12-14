@@ -1,24 +1,30 @@
 {
   "opportunity_id": "hackathon-001",
-  "version": 2,
+  "version": 4,
   "title": "LangChain Personal Agent Hackathon",
   "type": "hackathon",
   "organizer": "LangChain KR",
-  "description": "Build a proactive personal AI agent using Deep Agents.",
+  "description": "Build a proactive personal AI agent using Deep Agents. ",
   "eligibility": {
     "student_only": false,
     "employed_allowed": true,
     "company_approval_required": false
   },
   "participation_mode": "online",
-  "topics": ["AI", "LangChain", "Deep Agents", "Personal Agent"],
-  "deadline": "2026-12-19T20:00:00+09:00",
+  "topics": [
+    "AI",
+    "LangChain",
+    "Deep Agents",
+    "Personal Agent"
+  ],
+  "deadline": "2026-12-18T20:00:00+09:00",
   "deliverables": [
     "10-page project document",
     "Demo video within 3 minutes",
     "Source code and README",
     "At least 5 execution traces",
-    "Implementation scope and limitations"
+    "Implementation scope and limitations",
+    "Reproducible evaluation report"
   ],
   "source_url": "https://aifactory.page/community?event=langchain-personal-agent-hackathon-26h2",
   "status": "open",

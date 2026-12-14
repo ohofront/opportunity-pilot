@@ -1,0 +1,63 @@
+{
+  "opportunity_id": "hackathon-001",
+  "version": 1,
+  "is_demo_fixture": true,
+  "tasks": [
+    {
+      "task_id": "task-001",
+      "title": "Personalization workflow",
+      "estimated_hours": 1.5,
+      "priority": "P0",
+      "required": true,
+      "dependencies": []
+    },
+    {
+      "task_id": "task-002",
+      "title": "Human approval workflow",
+      "estimated_hours": 2.0,
+      "priority": "P0",
+      "required": true,
+      "dependencies": ["task-001"]
+    },
+    {
+      "task_id": "task-003",
+      "title": "Reproducible evaluation report",
+      "estimated_hours": 2.0,
+      "priority": "P0",
+      "required": true,
+      "dependencies": ["task-002"]
+    },
+    {
+      "task_id": "task-004",
+      "title": "Frontend dashboard",
+      "estimated_hours": 2.5,
+      "priority": "P1",
+      "required": false,
+      "dependencies": ["task-002"]
+    },
+    {
+      "task_id": "task-005",
+      "title": "Project document",
+      "estimated_hours": 1.5,
+      "priority": "P0",
+      "required": true,
+      "dependencies": ["task-003"]
+    },
+    {
+      "task_id": "task-006",
+      "title": "Demo video",
+      "estimated_hours": 1.0,
+      "priority": "P0",
+      "required": true,
+      "dependencies": ["task-005"]
+    },
+    {
+      "task_id": "task-007",
+      "title": "Final submission",
+      "estimated_hours": 0.5,
+      "priority": "P0",
+      "required": true,
+      "dependencies": ["task-006"]
+    }
+  ]
+}

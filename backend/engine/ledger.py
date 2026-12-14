@@ -28,6 +28,25 @@ def fingerprint(data: dict) -> str:
     ).hexdigest()
 
 
+
+class ManagedConnection(sqlite3.Connection):
+    """SQLite connection that closes after a transaction context."""
+
+    def __exit__(self, exc_type, exc_value, traceback):
+
+        try:
+
+            return super().__exit__(
+                exc_type,
+                exc_value,
+                traceback,
+            )
+
+        finally:
+
+            self.close()
+
+
 class EventLedger:
 
     def __init__(self, db_path: Path = DB_PATH):
@@ -41,7 +60,7 @@ class EventLedger:
         self.initialize()
 
     def connect(self):
-        connection = sqlite3.connect(self.db_path)
+        connection = sqlite3.connect(self.db_path, factory=ManagedConnection)
         connection.row_factory = sqlite3.Row
         return connection
 

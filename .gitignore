@@ -255,3 +255,5 @@ traces/*.json
 .env
 .env.*
 !.env.example
+# Local runtime traces
+/traces/

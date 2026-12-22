@@ -1,0 +1,115 @@
+{
+  "schema_note": "Project-defined submission metadata for reviewer convenience; not an official competition schema.",
+  "project_name": "OpportunityPilot",
+  "competition": "LangChain Personal Agent Hackathon 2026",
+  "repository_url": "https://github.com/ohofront/opportunity-pilot",
+  "implementation_version": {
+    "release_tag": "v1.0.0",
+    "release_url": "https://github.com/ohofront/opportunity-pilot/releases/tag/v1.0.0",
+    "release_commit": "cd22125ab4491a63a472ba64b1ae3313295eaa25",
+    "clean_checkout_verified_commit": "d994cdb58c7b542d890fd56e91d5fbca81f23b55",
+    "packaging_branch": "feat/hackathon-submission"
+  },
+  "demo_video": {
+    "path": "submissions/langchain-personal-agent-2026/demo.mp4",
+    "duration_seconds": 119.0,
+    "size_bytes": 1396125,
+    "resolution": "1152x648",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "korean_narration": true,
+    "korean_subtitles": true
+  },
+  "description_document": {
+    "pdf_path": "submissions/langchain-personal-agent-2026/description.pdf",
+    "page_count": 10,
+    "pdf_size_bytes": 927337,
+    "editable_pptx_path": "submissions/langchain-personal-agent-2026/build/description.pptx",
+    "pptx_size_bytes": 1236739
+  },
+  "execution_mode": {
+    "mode": "SIMULATION",
+    "replay_time": "2026-12-14T20:00:00+09:00",
+    "configured_live_model": "gpt-4.1-mini",
+    "external_actions_enabled": false,
+    "real_external_actions_executed": 0,
+    "calendar_backend": "SQLite simulation"
+  },
+  "evaluation_reports": {
+    "reports_dir": "evaluations/reports",
+    "offline_report": "evaluations/reports/benchmark_report_offline.md",
+    "offline_results": "evaluations/reports/benchmark_results_offline.json",
+    "live_report": "evaluations/reports/benchmark_report_live.md",
+    "live_results": "evaluations/reports/benchmark_results_live.json",
+    "decision_benchmark_report": "evaluations/reports/decision_benchmark_report.md",
+    "decision_benchmark_results": "evaluations/reports/decision_benchmark_results.json",
+    "comparison_report": "evaluations/reports/benchmark_comparison.md",
+    "comparison_results": "evaluations/reports/benchmark_comparison.json",
+    "baseline_report": "evaluations/reports/baseline/decision_benchmark_report_v1.md",
+    "improved_report": "evaluations/reports/improved/decision_benchmark_report_v2.md",
+    "clean_checkout_report": "evaluations/reproducibility/clean_checkout_report.md",
+    "clean_checkout_results": "evaluations/reproducibility/clean_checkout_results.json",
+    "frontend_approval_evidence": "evaluations/frontend_evidence/approval_flow.json",
+    "frontend_rejection_evidence": "evaluations/frontend_evidence/rejection_flow.json",
+    "http_replay_e2e_script": "evaluations/run_api_e2e.py",
+    "summary": {
+      "automated_tests": "92/92 PASS",
+      "decision_benchmark": "12/12 PASS",
+      "real_deep_agents_e2e": "19/19 PASS (historical live run; NOT_RUN in clean checkout)",
+      "http_replay_e2e": "19/19 PASS (historical run record; no separate machine-generated result artifact preserved in evaluations/reports/)",
+      "scenario_pass_rate": "75% -> 100%",
+      "live_agent_case_pass_rate": "25% -> 100% (includes deterministic post-validation policies)",
+      "deterministic_policy_cases": "7/7 PASS",
+      "fault_injection_cases": "1/1 PASS",
+      "llm_invocation_skipped": "7/12 (58.33%, not monetary or token cost savings)",
+      "frontend_approval_and_rejection": "2/2 PASS",
+      "real_external_actions": 0
+    },
+    "caveats": [
+      "Evaluation results cover 12 predefined synthetic scenarios and do not represent general-purpose LLM accuracy.",
+      "Live-agent benchmark cases include deterministic post-validation policies (e.g., narrow whitespace-only cosmetic change policy).",
+      "No-agent event rate (58.33%) is an agent invocation skip rate, not a monetary or token cost saving.",
+      "HTTP Replay E2E 19/19 is recorded as a historical run without a separate machine-generated report file in evaluations/reports/."
+    ]
+  },
+  "trace_manifest": {
+    "manifest_path": "evaluations/submission_traces/manifest.json",
+    "index_path": "evaluations/submission_traces/index.json",
+    "approval_execution_trace": "evaluations/submission_traces/approval_execution_trace.json",
+    "decision_trace_count": 12,
+    "approval_trace_count": 1,
+    "total_trace_count": 13,
+    "sha256_verified": "13/13 PASS"
+  },
+  "reproduction_commands": {
+    "offline_tests": "python -m evaluations.run_benchmark",
+    "replay_server": "python -m uvicorn backend.replay_server:app --host 127.0.0.1 --port 8001",
+    "frontend_dev": "cd frontend && npm ci && cp .env.example .env.local && npm run dev -- --port 3000",
+    "frontend_build": "cd frontend && npm run sync:evidence && npm run lint && npx tsc --noEmit && npm run build",
+    "live_agent_e2e": "python -m evaluations.run_benchmark --live",
+    "decision_benchmark": "python -m evaluations.run_decision_benchmark",
+    "http_replay_e2e": "OPPORTUNITY_PILOT_BASE_URL=http://127.0.0.1:8001 python -m evaluations.run_api_e2e"
+  },
+  "implementation_scope": [
+    "Event-driven opportunity and user context change detection with duplicate and stale-version suppression",
+    "LangChain Deep Agents integration (create_deep_agent, Pydantic AgentDecision, 8 read tools)",
+    "ACT / SILENT / HOLD selective intervention policy with pre- and post-validation gates",
+    "Grounded Evidence Enrichment and evidence provenance validation",
+    "Calendar-aware personalized preparation scheduling (existing busy events excluded, 15h weekly cap, priority & dependency aware)",
+    "Explicit human approval separated from simulated execution with SHA-256 payload_hash, context/opportunity fingerprints, idempotency_key, expiration, and cancellation",
+    "Backend blocking (HTTP 409) for unapproved, rejected, and duplicate execution attempts with audit logging",
+    "Fixed-time isolated SQLite replay environment (2026-12-14 20:00 KST) and 6-page Next.js dashboard",
+    "Reproducible evaluation framework, 13 SHA-256 verified archived traces, and 2 frontend verification records"
+  ],
+  "known_limitations": [
+    "Simulated SQLite calendar instead of real Google/Outlook Calendar integration",
+    "Synthetic user profile, opportunity, history, calendar, and task estimate fixtures",
+    "Local single-user prototype without production multi-user concurrency guarantees",
+    "No continuous external opportunity monitoring or automated scraping (manual event replay only)",
+    "No production authentication or authorization infrastructure",
+    "LLM non-determinism (fixed replay time does not guarantee identical model outputs)",
+    "Limited evaluation scope (12 predefined synthetic scenarios)",
+    "Evidence provenance validation checks source consistency, not semantic truth of every model claim",
+    "No real external actions executed (0)"
+  ]
+}
